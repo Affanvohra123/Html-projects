@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">Luxe<span>Shop</span></div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"
+            style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer;">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div id="nav-auth">
+            <a href="auth.html" class="auth-btn">Login / Register</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <!-- Login Box -->
+        <div id="login-box" class="auth-box">
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+            </form>
+            <div class="switch-auth">
+                New here? <a onclick="toggleAuth()">Create an account</a>
+            </div>
+        </div>
+
+        <!-- Register Box -->
+        <div id="register-box" class="auth-box" style="display: none;">
+            <h2>Create Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign Up</button>
+            </form>
+            <div class="switch-auth">
+                Already have an account? <a onclick="toggleAuth()">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

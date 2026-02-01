@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+    <nav class="navbar">
+        <a href="index.html" class="premium-logo">
+            <span class="logo-monogram">LS</span>
+            <span class="logo-text">Luxe<span>Shop</span></span>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"
+            style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer;">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div id="nav-auth">
+            <!-- Injected by script.js -->
+        </div>
+    </nav>
+
+    <div
+        style="padding: 4rem 5%; min-height: 80vh; display: flex; justify-content: center; align-items: start; gap: 4rem; flex-wrap: wrap;">
+
+        <!-- Order Summary -->
+        <div
+            style="flex: 1; min-width: 300px; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <h2
+                style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--accent-color); padding-bottom: 0.5rem; display: inline-block;">
+                Order Summary</h2>
+            <div id="order-details">
+                <p>Loading product details...</p>
+            </div>
+            <div
+                style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem; display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                <span>Total</span>
+                <span id="order-total" style="color: var(--accent-color);">$0</span>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="checkout-card" style="flex: 2; min-width: 400px;">
+            <h2 style="margin-bottom: 2rem; font-size: 1.8rem; font-weight: 700;">Checkout Details</h2>
+            <form id="payment-form">
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label style="display: block; margin-bottom: 1rem; font-weight: 600; color: #4a5568;">Payment
+                        Method</label>
+                    <div class="payment-methods-grid">
+                        <label class="payment-method-card active" id="card-cod">
+                            <input type="radio" name="payment-method" value="cod" checked
+                                onchange="togglePaymentMethod()">
+                            <div class="method-icon">🚚</div>
+                            <div class="method-name">Cash on Delivery</div>
+                        </label>
+                        <label class="payment-method-card" id="card-online">
+                            <input type="radio" name="payment-method" value="online" onchange="togglePaymentMethod()">
+                            <div class="method-icon">💳</div>
+                            <div class="method-name">Online Payment</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label style="font-weight: 600;">Full Name</label>
+                        <input type="text" id="cardholder-name" class="input-premium" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-weight: 600;">Email Address</label>
+                        <input type="email" id="customer-email" class="input-premium" placeholder="john@example.com"
+                            required title="Email must be valid (e.g. name@domain.com)">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <label style="font-weight: 600;">Phone (11 Digits)</label>
+                        <input type="tel" id="phone-number" class="input-premium" placeholder="03xxxxxxxxx"
+                            minlength="11" maxlength="11" required pattern="\d{11}"
+                            title="Phone number must be exactly 11 digits">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-weight: 600;">House No</label>
+                        <input type="text" id="house-no" class="input-premium" placeholder="e.g. 42-B" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label style="font-weight: 600;">Street & City</label>
+                    <input type="text" id="shipping-address" placeholder="123 Street Name, City" class="input-premium"
+                        required>
+                </div>
+
+                <!-- Online Payment Details (Hidden by default for COD) -->
+                <div id="card-details" style="display: none; padding-top: 1rem; margin-top: 1rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label style="font-weight: 600;">Choose Type</label>
+                            <select id="payment-type" class="input-premium" onchange="handleTypeChange()"
+                                style="width: 100%;">
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="wallet">Mobile Wallet</option>
+                            </select>
+                        </div>
+                        <div id="wallet-selector" class="form-group" style="display: none;">
+                            <label style="font-weight: 600;">Select Wallet</label>
+                            <select id="payment-provider" class="input-premium" onchange="handleProviderChange()"
+                                style="width: 100%;">
+                                <option value="easypaisa">Easypaisa</option>
+                                <option value="jazzcash">JazzCash</option>
+                                <option value="paypal">PayPal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label id="account-label" style="font-weight: 600;">Card Number</label>
+                            <input type="text" id="account-number" class="input-premium"
+                                placeholder="0000 0000 0000 0000">
+                        </div>
+                    </div>
+
+                    <div id="extra-card-fields"
+                        style="display: none; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                        <div class="form-group">
+                            <label style="font-weight: 600;">Expiry Date</label>
+                            <input type="text" id="card-expiry" class="input-premium" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight: 600;">CVV</label>
+                            <input type="text" id="card-cvc" class="input-premium" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn"
+                    style="width: 100%; margin-top: 2rem; padding: 1.2rem; font-weight: 700; font-size: 1.1rem; border-radius: 12px;">Complete
+                    Purchase</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Luxe Shop. All rights reserved.</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

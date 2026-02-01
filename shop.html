@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+    <nav class="navbar">
+        <a href="index.html" class="premium-logo">
+            <span class="logo-monogram">LS</span>
+            <span class="logo-text">Luxe<span>Shop</span></span>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"
+            style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer;">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div id="nav-auth">
+            <!-- Injected by script.js -->
+        </div>
+    </nav>
+
+    <!-- Shop Hero Section -->
+    <div class="shop-hero">
+        <h1>Premium Collections</h1>
+        <p>Discover the finest artisanal fashion and luxury accessories.</p>
+    </div>
+
+    <div class="shop-container">
+        <aside class="filters">
+            <button class="filter-btn active" data-filter="all">All Masterpieces</button>
+            <button class="filter-btn" data-filter="t-shirt">Designer Tees</button>
+            <button class="filter-btn" data-filter="watch">Elite Timepieces</button>
+            <button class="filter-btn" data-filter="ladies cloth">Womenswear</button>
+            <button class="filter-btn" data-filter="rings">Jewelry & Rings</button>
+        </aside>
+
+        <main class="products-grid" id="shop-grid">
+            <!-- Products injected by script.js -->
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="premium-logo">
+                    <span class="logo-monogram">LS</span>
+                    <span class="logo-text">Luxe<span>Shop</span></span>
+                </a>
+                <p style="margin-top: 1rem;">Experience the pinnacle of luxury and style. Your destination for premium
+                    lifestyle products.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns & Exchanges</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Luxe Shop. All rights reserved. | <a href="javascript:void(0)"
+                        onclick="forceResetStore()"
+                        style="display:inline; font-size: 0.7rem; opacity: 0.5; color: inherit; text-decoration: none;">Manual
+                        Refresh</a></p>
+            </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
